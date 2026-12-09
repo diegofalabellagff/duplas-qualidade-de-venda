@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio de Qualidade de Venda</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--dark:#0F4A34;--green:#2E7D32;--green-l:#E3F2E5;--ink:#1F2937;--mute:#6B7280;--line:#E5E7EB;--bg:#F4F6F5;--card:#FFFFFF;--yel:#F2B705;--red:#C62828}
+@media (prefers-color-scheme: dark){:root{--ink:#E5E7EB;--mute:#9CA3AF;--line:#2B3533;--bg:#0E1513;--card:#17201D;--green-l:#173A24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:var(--dark);color:#fff;padding:18px 16px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.marca{font-size:11px;letter-spacing:.14em;opacity:.75;font-weight:700}
+h1{margin:4px 0 2px;font-size:22px}
+.sub{font-size:13px;color:#CFE6D8}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+.abas{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.abas button{border:0;background:none;color:var(--ink);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+.abas button.on{background:var(--dark);color:#fff;font-weight:600}
+select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.periodo{font-size:13px;color:var(--mute);margin-left:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 16px}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:8px 0 4px;padding-left:20px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.num{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.06em}
+.ctx{font-size:12px;color:var(--mute);margin:2px 0 10px}
+.placar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--dark);color:#fff;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.placar .n{font-size:26px;font-weight:800;text-align:center}
+.placar .nome{font-size:14px;font-weight:700;line-height:1.2}
+.placar .nome.b{text-align:right}
+.placar .x{opacity:.7;padding:0 8px}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+td.ind{font-size:13px}
+td.ind small{display:block;color:var(--mute);font-size:11px}
+td.v{text-align:center;width:31%}
+.val{display:inline-block;min-width:88px;padding:5px 8px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.val.win{background:var(--green);color:#fff}
+.del{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:2px}
+.del.up{color:var(--green)}.del.dn{color:var(--red)}
+.val.win .del{color:#DDF3E2}
+.dias{margin-top:10px;font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.chip{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+.chip.a{background:var(--green)}.chip.b{background:#1565C0}.chip.e{background:#9CA3AF}
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.leg .la::before{background:var(--green)}.leg .lb::before{background:#1565C0}.leg .le::before{background:#9CA3AF}
+.aviso{font-size:12px;color:var(--mute);margin:-4px 0 10px}
+footer{font-size:12px;color:var(--mute);padding:0 16px 30px;max-width:1180px;margin:0 auto}
+.erro{background:#FDECEA;color:#8A1C1C;padding:12px;border-radius:10px}
+@media (max-width:420px){.grade{grid-template-columns:1fr}.val{min-width:70px}.periodo{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="marca">GRUPO FRESH FOOD</div>
+  <h1>Desafio de qualidade de venda</h1>
+  <div class="sub" id="atual">Carregando…</div>
+</div></header>
+<main class="wrap">
+  <div class="barra">
+    <div class="abas" id="abas">
+      <button data-p="mes" class="on">Mês até ontem</button>
+      <button data-p="7d">Últimos 7 dias</button>
+      <button data-p="ontem">Ontem</button>
+    </div>
+    <select id="mes" aria-label="Mês"></select>
+    <div class="periodo" id="periodo"></div>
+  </div>
+  <details>
+    <summary>Como funciona</summary>
+    <ul>
+      <li>Cada loja disputa com a outra loja da sua dupla. As duplas juntam lojas com tamanho e peso de delivery parecidos.</li>
+      <li>São 5 itens. Em cada um, ganha o ponto a loja com o número maior. Empate não dá ponto.</li>
+      <li><b>Torque</b>: quanto cada pão vendido trouxe, em R$. <b>Bebida</b>, <b>Cookie, batata ou chips</b>, <b>Adicional</b> e <b>Lanche de 30 cm</b>: quantos saíram a cada 100 lanches.</li>
+      <li>Embaixo de cada número aparece a diferença para o ponto de partida da própria loja (setembro a novembro): ▲ melhorou, ▼ piorou.</li>
+      <li>Os quadradinhos mostram quem ganhou cada dia do mês (verde = loja da esquerda, azul = loja da direita, cinza = empate).</li>
+      <li>Conta todas as vendas da loja (balcão, totem e delivery). Atualiza todo dia às 10h com o dia anterior.</li>
+    </ul>
+  </details>
+  <div id="app"></div>
+</main>
+<footer>Fonte: SWFast, vendas venda a venda (Atlas do Grupo Fresh Food). Documento interno.</footer>
+<script>
+const LOJAS={'6939':'Shopping Cidade','3925':'Prado','4051':'Castelo','4114':'Santa Mônica','9692':'Liberdade','4201':'Ouro Preto',
+ '8702':'Funcionários','8063':'Caetés','9521':'Savassi','7950':'Caiçaras','7825':'Minascentro','8490':'Lourdes',
+ '9779':'Botafogo','11283':'Top Shopping','10693':'Nova Iguaçu','10895':'Norte Shopping'};
+const DUPLAS=[['4051','4114'],['8063','9521'],['9692','8702'],['6939','3925'],['7825','8490'],['4201','7950'],['9779','11283'],['10693','10895']];
+// campos: v, dl, br, pa, pr, be, ac, ad, s30
+const IND=[
+ {k:'torque',t:'Torque',u:'R$ por pão',dec:2,f:s=>s.pa?s.br/s.pa:null,fmt:v=>'R$ '+v.toFixed(2).replace('.',',')},
+ {k:'be',t:'Bebida',u:'a cada 100 lanches',dec:1,f:s=>s.pr?100*s.be/s.pr:null},
+ {k:'ac',t:'Cookie, batata ou chips',u:'a cada 100 lanches',dec:1,f:s=>s.pr?100*s.ac/s.pr:null},
+ {k:'ad',t:'Adicional no lanche',u:'a cada 100 lanches',dec:1,f:s=>s.pr?100*s.ad/s.pr:null},
+ {k:'s30',t:'Lanche de 30 cm',u:'a cada 100 lanches',dec:1,f:s=>s.pr?100*s.s30/s.pr:null}];
+const CAMPOS=['v','dl','br','pa','pr','be','ac','ad','s30'];
+const fmt1=v=>v.toFixed(1).replace('.',',');
+const mil=v=>'R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';
+const dm=d=>d.slice(8,10)+'/'+d.slice(5,7);
+let IDX,BASE,MES={},per='mes',mesSel;
+
+function soma(dias,cod){const s={};CAMPOS.forEach(c=>s[c]=0);let n=0;
+ dias.forEach(d=>{const a=(MES[mesSel].dias[d]||{})[cod];if(a){n++;CAMPOS.forEach((c,i)=>s[c]+=a[i]);}});s.n=n;return s;}
+function vals(s){const o={};IND.forEach(i=>{const v=s.n?i.f(s):null;o[i.k]=v==null?null:+v.toFixed(i.dec);});return o;}
+function baseVals(cod){const a=BASE.lojas[cod];if(!a)return null;const s={};CAMPOS.forEach((c,i)=>s[c]=a[i]);s.n=1;return vals(s);}
+function duelo(va,vb){let pa=0,pb=0;const w={};IND.forEach(i=>{const a=va[i.k],b=vb[i.k];
+ w[i.k]=(a==null||b==null||a===b)?null:(a>b?'a':'b');if(w[i.k]==='a')pa++;if(w[i.k]==='b')pb++;});return{pa,pb,w};}
+function diasPeriodo(){const ds=Object.keys(MES[mesSel].dias).sort();
+ if(per==='ontem')return ds.slice(-1);if(per==='7d')return ds.slice(-7);return ds;}
+
+function render(){
+ const ds=diasPeriodo(),todos=Object.keys(MES[mesSel].dias).sort();
+ document.getElementById('periodo').textContent=ds.length?(ds.length===1?'Dia '+dm(ds[0]):'De '+dm(ds[0])+' a '+dm(ds[ds.length-1])+' ('+ds.length+' dias)'):'Sem dados';
+ let h='<div class="grade">';
+ DUPLAS.forEach(([a,b],n)=>{
+  const sa=soma(ds,a),sb=soma(ds,b),va=vals(sa),vb=vals(sb),ba=baseVals(a),bb=baseVals(b),r=duelo(va,vb);
+  h+=`<div class="card"><div class="top"><span class="num">DUPLA ${n+1}</span></div>
+   <div class="ctx">${sa.n?mil(sa.v):'sem venda'} e ${sb.n?mil(sb.v):'sem venda'} no período · delivery ${sa.v?Math.round(100*sa.dl/sa.v):0}% e ${sb.v?Math.round(100*sb.dl/sb.v):0}% da venda</div>
+   <div class="placar"><div class="nome">${LOJAS[a]}</div><div class="n">${r.pa}<span class="x">x</span>${r.pb}</div><div class="nome b">${LOJAS[b]}</div></div>`;
+  if(!sa.n||!sb.n) h+=`<div class="aviso">${!sa.n?LOJAS[a]:LOJAS[b]} sem venda registrada no período.</div>`;
+  h+='<table>';
+  IND.forEach(i=>{h+=`<tr><td class="ind">${i.t}<small>${i.u}</small></td>`;
+   [[va,ba,'a'],[vb,bb,'b']].forEach(([v,bs,sd])=>{const x=v[i.k];let dl='';
+    if(x!=null&&bs&&bs[i.k]!=null){const d=+(x-bs[i.k]).toFixed(i.dec);const t=i.dec===2?d.toFixed(2).replace('.',','):fmt1(d);
+     dl=`<span class="del ${d>0?'up':d<0?'dn':''}">${d>0?'▲ +':d<0?'▼ ':''}${t}</span>`;}
+    h+=`<td class="v"><span class="val ${r.w[i.k]===sd?'win':''}">${x==null?'–':(i.fmt?i.fmt(x):fmt1(x))}${dl}</span></td>`;});
+   h+='</tr>';});
+  h+='</table>';
+  let ga=0,gb=0,ch='';
+  todos.forEach(d=>{const xa=vals(soma([d],a)),xb=vals(soma([d],b)),q=duelo(xa,xb);
+   const cls=q.pa>q.pb?'a':q.pb>q.pa?'b':'e';if(cls==='a')ga++;if(cls==='b')gb++;
+   ch+=`<span class="chip ${cls}" title="${dm(d)}: ${LOJAS[a]} ${q.pa} x ${q.pb} ${LOJAS[b]}">${d.slice(8,10)}</span>`;});
+  h+=`<div class="dias">Dias vencidos no mês: <b>${LOJAS[a]} ${ga}</b> · <b>${LOJAS[b]} ${gb}</b><div class="chips">${ch}</div></div></div>`;
+ });
+ h+='</div>';
+ document.getElementById('app').innerHTML=h;
+}
+async function carregaMes(m){if(!MES[m])MES[m]=await (await fetch('data/'+m+'.json?v='+encodeURIComponent(IDX.atualizado))).json();}
+async function init(){
+ try{
+  IDX=await (await fetch('data/index.json?t='+Date.now())).json();
+  BASE=await (await fetch('data/base.json?v='+encodeURIComponent(IDX.atualizado))).json();
+  const ms=IDX.meses.slice().sort().reverse();mesSel=ms[0];
+  const sel=document.getElementById('mes');
+  const nomes=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  sel.innerHTML=ms.map(m=>`<option value="${m}">${nomes[+m.slice(5)-1]}/${m.slice(0,4)}</option>`).join('');
+  sel.onchange=async()=>{mesSel=sel.value;await carregaMes(mesSel);render();};
+  await carregaMes(mesSel);
+  const a=MES[mesSel].ate;
+  document.getElementById('atual').textContent='Dados até '+dm(a)+'/'+a.slice(0,4)+' · atualizado em '+IDX.atualizado;
+  document.querySelectorAll('#abas button').forEach(bt=>bt.onclick=()=>{per=bt.dataset.p;
+   document.querySelectorAll('#abas button').forEach(x=>x.classList.toggle('on',x===bt));render();});
+  render();
+ }catch(e){document.getElementById('app').innerHTML='<div class="erro">Não foi possível carregar os dados. Tente recarregar a página.</div>';console.error(e);}
+}
+init();
+</script>
+</body>
+</html>
